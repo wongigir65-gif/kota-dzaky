@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10191a" />
+    <meta
+      name="description"
+      content="Jelajahi kota kecil Dzaky dalam pengalaman 3D sinematik."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://wongigir65-gif.github.io/kota-dzaky/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kota Dzaky — Kota kecil, cerita besar" />
+    <meta
+      property="og:description"
+      content="Jelajahi kota kecil Dzaky dalam pengalaman 3D sinematik."
+    />
+    <meta property="og:url" content="https://wongigir65-gif.github.io/kota-dzaky/" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%2310191a' stroke='%23f4eddf'/%3E%3Ctext x='20' y='27' text-anchor='middle' fill='%23f4eddf' font-family='sans-serif' font-size='22' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E" />
+    <title>Kota Dzaky — Kota kecil, cerita besar</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js" onerror="document.querySelector('#loading').classList.add('done');document.querySelector('#errorMessage').hidden=false"></script>
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="world" aria-label="Kota 3D yang bisa dijelajahi"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Kota Dzaky">
+          <span class="brand-mark">K</span>
+          <span class="brand-copy"><b>KOTA DZAKY</b><small>JAWA TIMUR · 01</small></span>
+        </a>
+        <div class="top-note"><span class="live-dot"></span> KOTA SEDANG HIDUP</div>
+        <button id="fullscreenButton" class="icon-button" aria-label="Layar penuh" title="Layar penuh">⛶</button>
+      </header>
+
+      <section class="intro-panel" id="introPanel">
+        <p class="eyebrow"><span></span> PENGALAMAN EKSPLORASI 3D</p>
+        <h1>Kota kecil,<br /><em>cerita besar.</em></h1>
+        <p class="intro-copy">Kenali jalan pulang, mampir sebentar, dan lihat kota ini berubah bersama waktu.</p>
+        <button id="startButton" class="start-button">
+          <span>JELAJAHI KOTA</span><b>↗</b>
+        </button>
+        <div class="intro-foot"><span>01 / 01</span><span>SEBUAH TEMPAT UNTUK PULANG</span></div>
+      </section>
+
+      <aside class="location-card">
+        <div class="location-icon">⌖</div>
+        <div><small>LOKASI SAAT INI</small><b id="locationName">Jalan Kenanga</b></div>
+        <span class="location-coord" id="coordinates">RT 02 · RW 04</span>
+      </aside>
+
+      <section class="destination-panel">
+        <div class="panel-heading"><span>TEMPAT DI SEKITAR</span><i></i></div>
+        <button class="destination active" data-destination="Jalan Kenanga"><span>01</span>Jalan Kenanga<small>●</small></button>
+        <button class="destination" data-destination="Warung Bu Sri"><span>02</span>Warung Bu Sri</button>
+        <button class="destination" data-destination="Minimarket"><span>03</span>Minimarket</button>
+        <button class="destination" data-destination="Kopdes"><span>04</span>Kopdes</button>
+        <button class="destination" data-destination="Bengkel Pak Joko"><span>05</span>Bengkel Pak Joko</button>
+        <button class="destination" data-destination="Rumah Dzaky"><span>06</span>Rumah Dzaky</button>
+      </section>
+
+      <div class="crosshair" aria-hidden="true"><i></i></div>
+      <div class="mobile-controls" id="mobileControls">
+        <div class="joystick" id="joystick" role="application" aria-label="Joystick untuk berjalan">
+          <span class="joystick-thumb"></span>
+        </div>
+      </div>
+
+      <section class="bottom-ui">
+        <div class="control-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>JALAN</span><b></b><span>GESER UNTUK MELIHAT</span></div>
+        <div class="environment-panel">
+          <div class="weather-controls">
+            <button class="weather-button active" data-weather="clear" aria-label="Cuaca cerah" title="Cerah">☼</button>
+            <button class="weather-button" data-weather="fog" aria-label="Kabut" title="Kabut">≋</button>
+            <button class="weather-button" data-weather="rain" aria-label="Hujan" title="Hujan">⌁</button>
+          </div>
+          <div class="time-controls">
+            <button class="time-button" data-time="day">SIANG</button>
+            <button class="time-button active" data-time="dusk">SORE</button>
+            <button class="time-button" data-time="night">MALAM</button>
+          </div>
+          <div class="time-readout"><span class="sun-icon">◒</span><span id="clock">17:42</span><small id="weatherLabel">GERIMIS RINGAN</small></div>
+        </div>
+      </section>
+
+      <div class="loading" id="loading">
+        <span class="loader-mark">K</span>
+        <span>MENYIAPKAN KOTA...</span>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <div class="error-message" id="errorMessage" hidden>
+        <b>Kota belum bisa dimuat.</b>
+        <span>Pastikan internet aktif untuk memuat mesin 3D, lalu segarkan halaman.</span>
+      </div>
+    </main>
+  </body>
+</html>

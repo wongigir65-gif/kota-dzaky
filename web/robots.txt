@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wongigir65-gif.github.io/kota-dzaky/sitemap.xml
