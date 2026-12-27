@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "Kota kecil sinematik yang bisa dijelajahi.",
+  "Modules": [
+    {
+      "Name": "KotaDzaky",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
